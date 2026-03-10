@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wyarp Sistemas — Tecnologia que Conecta</title>
+  <link rel="icon" type="image/png" href="https://i.ibb.co/wFcYLVNX/logowyarp2.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-dark:    #0a1628;
+      --blue-mid:     #0d2147;
+      --blue-base:    #1a3a6e;
+      --blue-accent:  #1e6ddb;
+      --blue-glow:    #3b82f6;
+      --orange:       #f97316;
+      --orange-light: #fb923c;
+      --orange-glow:  #ff6b00;
+      --white:        #ffffff;
+      --off-white:    #f0f4fc;
+      --text-muted:   #94a3b8;
+      --card-bg:      rgba(255,255,255,0.04);
+      --card-border:  rgba(255,255,255,0.08);
+      --radius-lg:    20px;
+      --radius-xl:    32px;
+      --radius-pill:  999px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--blue-dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 10%, rgba(30,109,219,.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(249,115,22,.15) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 60% 30%, rgba(59,130,246,.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+      background: rgba(10,22,40,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 42px; border-radius: 10px; }
+    .nav-logo span { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .nav-logo span em { font-style: normal; color: var(--orange); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: .93rem; font-weight: 600; transition: color .2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--orange); border-radius: 2px; transition: width .3s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { background: linear-gradient(135deg, var(--orange), var(--orange-glow)) !important; color: var(--white) !important; padding: 10px 24px; border-radius: var(--radius-pill); font-weight: 700 !important; font-size: .9rem !important; transition: box-shadow .3s, transform .2s !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { box-shadow: 0 6px 28px rgba(249,115,22,.45) !important; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 92vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 80px 6% 60px; overflow: hidden;
+    }
+    .orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(30,109,219,.18); animation: spin linear infinite; pointer-events: none; }
+    .orbit-1 { width: 520px; height: 520px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 30s; }
+    .orbit-2 { width: 780px; height: 780px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 50s; animation-direction: reverse; }
+    .orbit-3 { width: 1060px; height: 1060px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 70s; border-color: rgba(249,115,22,.07); }
+    .orbit-dot { position: absolute; width: 10px; height: 10px; background: var(--orange); border-radius: 50%; top: -5px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 14px var(--orange); }
+    .orbit-dot-b { background: var(--blue-glow); box-shadow: 0 0 14px var(--blue-glow); top: auto; bottom: -5px; }
+    @keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.3); color: var(--orange-light); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 7px 18px; border-radius: var(--radius-pill); margin-bottom: 28px; animation: fadeUp .7s ease both; }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.4rem, 5.5vw, 4.4rem); font-weight: 800; line-height: 1.13; letter-spacing: -.5px; max-width: 820px; animation: fadeUp .8s .1s ease both; }
+    .gradient-text { background: linear-gradient(135deg, var(--blue-glow), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { margin-top: 22px; font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--text-muted); max-width: 580px; line-height: 1.8; animation: fadeUp .8s .2s ease both; }
+    .hero-btns { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeUp .8s .3s ease both; }
+
+    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--orange-glow)); color: var(--white); text-decoration: none; padding: 15px 36px; border-radius: var(--radius-pill); font-weight: 700; font-size: 1rem; transition: box-shadow .3s, transform .2s; box-shadow: 0 4px 24px rgba(249,115,22,.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(249,115,22,.55); }
+    .btn-outline { background: transparent; color: var(--white); text-decoration: none; padding: 14px 36px; border-radius: var(--radius-pill); font-weight: 700; font-size: 1rem; border: 2px solid rgba(255,255,255,.2); transition: border-color .3s, background .3s, transform .2s; }
+    .btn-outline:hover { border-color: var(--blue-glow); background: rgba(30,109,219,.12); transform: translateY(-2px); }
+
+    .hero-stats { margin-top: 72px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; animation: fadeUp .8s .4s ease both; }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-family: 'Poppins', sans-serif; font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, var(--white), var(--blue-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat span { color: var(--text-muted); font-size: .85rem; font-weight: 600; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* SECTIONS */
+    section { position: relative; z-index: 1; padding: 90px 6%; }
+    .section-label { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--orange); margin-bottom: 14px; }
+    .section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.2; letter-spacing: -.3px; max-width: 600px; }
+    .section-title .accent { color: var(--orange); }
+    .section-sub { margin-top: 16px; color: var(--text-muted); font-size: 1rem; max-width: 500px; line-height: 1.8; }
+
+    /* CARDS */
+    .services-grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl); padding: 36px 32px; transition: transform .3s, box-shadow .3s, border-color .3s; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(30,109,219,.08), rgba(249,115,22,.06)); opacity: 0; transition: opacity .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,.4), 0 0 0 1px rgba(30,109,219,.3); border-color: rgba(30,109,219,.4); }
+    .card:hover::before { opacity: 1; }
+    .card-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 22px; }
+    .card-icon.blue { background: rgba(30,109,219,.18); box-shadow: 0 0 24px rgba(30,109,219,.2); }
+    .card-icon.orange { background: rgba(249,115,22,.18); box-shadow: 0 0 24px rgba(249,115,22,.2); }
+    .card h3 { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+    .card p { color: var(--text-muted); font-size: .92rem; line-height: 1.75; }
+    .card-tag { display: inline-block; margin-top: 18px; font-size: .75rem; font-weight: 700; color: var(--orange-light); background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.2); padding: 4px 14px; border-radius: var(--radius-pill); }
+
+    /* FEATURES */
+    .features { background: rgba(255,255,255,.02); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
+    .features-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .feature-visual { position: relative; height: 420px; border-radius: var(--radius-xl); overflow: hidden; background: linear-gradient(135deg, var(--blue-mid), var(--blue-base)); display: flex; align-items: center; justify-content: center; }
+    .feature-visual::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, rgba(30,109,219,.4), transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(249,115,22,.25), transparent 50%); }
+    .tech-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(30,109,219,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30,109,219,.08) 1px, transparent 1px); background-size: 40px 40px; }
+    .node-container { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; padding: 24px; }
+    .node { width: 80px; height: 80px; background: rgba(255,255,255,.07); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.15); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.6rem; gap: 4px; transition: transform .3s; animation: float ease-in-out infinite; }
+    .node:hover { transform: scale(1.08); box-shadow: 0 8px 28px rgba(30,109,219,.4); }
+    .node span { font-size: .6rem; font-weight: 700; color: var(--text-muted); }
+    .node:nth-child(1){animation-duration:3.2s} .node:nth-child(2){animation-duration:3.8s;animation-delay:.5s} .node:nth-child(3){animation-duration:4.1s;animation-delay:.2s} .node:nth-child(4){animation-duration:3.5s;animation-delay:.8s} .node:nth-child(5){animation-duration:4.4s;animation-delay:.3s} .node:nth-child(6){animation-duration:3.7s;animation-delay:.6s}
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .central-node { width: 100px; height: 100px; background: linear-gradient(135deg, var(--blue-accent), var(--orange)); border-radius: 28px; box-shadow: 0 0 40px rgba(30,109,219,.5), 0 0 80px rgba(249,115,22,.2); font-size: 2rem; }
+    .feature-list { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+    .feat-item { display: flex; gap: 16px; align-items: flex-start; }
+    .feat-icon { flex-shrink: 0; width: 44px; height: 44px; background: rgba(30,109,219,.15); border: 1px solid rgba(30,109,219,.25); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .feat-icon.o { background: rgba(249,115,22,.15); border-color: rgba(249,115,22,.25); }
+    .feat-text h4 { font-family: 'Poppins', sans-serif; font-size: .98rem; font-weight: 700; margin-bottom: 4px; }
+    .feat-text p { color: var(--text-muted); font-size: .87rem; line-height: 1.65; }
+
+    /* PROCESS */
+    .process-steps { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; position: relative; }
+    .process-steps::before { content: ''; position: absolute; top: 36px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--blue-accent), var(--orange)); border-radius: 2px; z-index: 0; }
+    .step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+    .step-num { width: 72px; height: 72px; border-radius: 50%; background: var(--blue-dark); border: 2px solid var(--blue-accent); display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--blue-glow); margin-bottom: 20px; }
+    .step h4 { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { color: var(--text-muted); font-size: .85rem; line-height: 1.65; }
+
+    /* AI */
+    .ai-section { text-align: center; }
+    .ai-badges { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
+    .ai-badge { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-pill); padding: 12px 24px; font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: border-color .3s, background .3s, transform .2s; }
+    .ai-badge:hover { border-color: var(--blue-glow); background: rgba(30,109,219,.1); transform: translateY(-2px); }
+
+    /* CTA STRIP */
+    .cta-strip { margin: 0 6% 90px; background: linear-gradient(135deg, var(--blue-base), var(--blue-mid)); border-radius: var(--radius-xl); padding: 64px 8%; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; z-index: 1; border: 1px solid rgba(30,109,219,.3); }
+    .cta-strip::before { content: ''; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,.2), transparent 70%); }
+    .cta-strip h2 { font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 800; max-width: 480px; line-height: 1.3; }
+    .cta-strip h2 span { color: var(--orange); }
+
+    /* FOOTER */
+    footer { z-index: 1; position: relative; background: rgba(0,0,0,.3); border-top: 1px solid var(--card-border); padding: 48px 6% 28px; }
+    .footer-inner { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--card-border); }
+    .footer-brand img { height: 48px; border-radius: 12px; margin-bottom: 16px; display: block; }
+    .footer-brand p { color: var(--text-muted); font-size: .88rem; line-height: 1.75; max-width: 280px; }
+    .footer-col h5 { font-family: 'Poppins', sans-serif; font-size: .9rem; font-weight: 700; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { text-decoration: none; color: var(--text-muted); font-size: .88rem; font-weight: 500; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--orange-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { color: var(--text-muted); font-size: .82rem; }
+    .footer-bottom .socials { display: flex; gap: 12px; }
+    .footer-bottom .socials a { width: 36px; height: 36px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .9rem; text-decoration: none; transition: border-color .3s, background .3s; }
+    .footer-bottom .socials a:hover { border-color: var(--orange); background: rgba(249,115,22,.1); }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 28px rgba(37,211,102,.45); text-decoration: none; transition: transform .3s, box-shadow .3s; animation: floatBtn 3s ease-in-out infinite; }
+    .whatsapp-float:hover { transform: scale(1.1) !important; box-shadow: 0 10px 40px rgba(37,211,102,.65); }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+    @keyframes floatBtn { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      .features-inner { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 28px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .process-steps::before { display: none; }
+      .cta-strip { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="https://i.ibb.co/wFcYLVNX/logowyarp2.png" alt="Wyarp"/>
+      <span>Wyarp <em>Sistemas</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#tecnologia">Tecnologia</a></li>
+      <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="orbit orbit-1"><div class="orbit-dot"></div><div class="orbit-dot orbit-dot-b"></div></div>
+    <div class="orbit orbit-2"><div class="orbit-dot" style="top:auto;bottom:-5px"></div></div>
+    <div class="orbit orbit-3"></div>
+
+    <div class="hero-badge"><span class="dot"></span> Inovação que conecta sistemas</div>
+    <h1>Tecnologia de ponta para<br><span class="gradient-text">integrar o seu negócio</span><br>ao futuro</h1>
+    <p>Desenvolvimento de software sob medida, integrações e soluções tecnológicas para empresas que querem crescer com tecnologia.</p>
+    <div class="hero-btns">
+      <a href="#servicos" class="btn-primary">Conheça nossas soluções</a>
+      <a href="#contato" class="btn-outline">Falar com especialista</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>100+</strong><span>Projetos entregues</span></div>
+      <div class="stat"><strong>98%</strong><span>Clientes satisfeitos</span></div>
+      <div class="stat"><strong>5x</strong><span>Mais produtividade</span></div>
+
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="reveal">
+      <p class="section-label">O que fazemos</p>
+      <h2 class="section-title">Soluções completas para <span class="accent">transformar</span> seu negócio</h2>
+      <p class="section-sub">Cada solução é criada sob medida para suas necessidades reais, com tecnologia de última geração.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card reveal">
+        <div class="card-icon blue">💻</div>
+        <h3>Desenvolvimento de Software</h3>
+        <p>Criação de sistemas personalizados para gestão, automação e crescimento do seu negócio. Soluções que atendem exatamente às suas necessidades.</p>
+        <span class="card-tag">Sob medida</span>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon orange">🔗</div>
+        <h3>Integração de Sistemas</h3>
+        <p>Integramos ERPs, APIs, bancos, meios de pagamento e sistemas corporativos. Conectamos plataformas para um fluxo de trabalho contínuo.</p>
+        <span class="card-tag">APIs & ERPs</span>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon orange">⚡</div>
+        <h3>Automação de Processos</h3>
+        <p>Reduza custos e aumente produtividade com automação inteligente. Deixe a tecnologia cuidar do operacional enquanto você foca no crescimento.</p>
+        <span class="card-tag">RPA & IA</span>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon blue">🤖</div>
+        <h3>Softwares com IA</h3>
+        <p>Incorporamos inteligência artificial nos seus sistemas para decisões mais rápidas, atendimentos automatizados e análise preditiva de dados.</p>
+        <span class="card-tag">Inteligência Artificial</span>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon orange">☁️</div>
+        <h3>Soluções em Nuvem</h3>
+        <p>Infraestrutura escalável e segura na nuvem. Migre seus sistemas com disponibilidade garantida e custos operacionais reduzidos.</p>
+        <span class="card-tag">Cloud & DevOps</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="tecnologia">
+    <div class="features-inner">
+      <div class="feature-visual reveal">
+        <div class="tech-grid"></div>
+        <div class="node-container">
+          <div class="node">🐍<span>Python</span></div>
+          <div class="node">⚛️<span>React</span></div>
+          <div class="central-node node">🔗<span>Wyarp</span></div>
+          <div class="node">🗄️<span>SQL</span></div>
+          <div class="node">☁️<span>Cloud</span></div>
+          <div class="node">🤖<span>AI/ML</span></div>
+          <div class="node">📱<span>Mobile</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">Por que a Wyarp</p>
+        <h2 class="section-title">Tecnologia que realmente <span class="accent">funciona</span></h2>
+        <p class="section-sub">Não entregamos apenas código — entregamos resultados mensuráveis para o seu negócio.</p>
+        <div class="feature-list">
+          <div class="feat-item">
+            <div class="feat-icon">🎯</div>
+            <div class="feat-text">
+              <h4>Foco em resultados reais</h4>
+              <p>Cada projeto é guiado por métricas de negócio, não apenas por requisitos técnicos.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon o">🔄</div>
+            <div class="feat-text">
+              <h4>Integrações sem fricção</h4>
+              <p>Conectamos qualquer sistema, API ou plataforma de forma transparente e eficiente.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🛡️</div>
+            <div class="feat-text">
+              <h4>Segurança e escalabilidade</h4>
+              <p>Arquiteturas robustas que crescem junto com o seu negócio, com segurança em cada camada.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon o">🤖</div>
+            <div class="feat-text">
+              <h4>IA como diferencial competitivo</h4>
+              <p>Utilizamos modelos de IA de ponta para automatizar e inteligenciar processos críticos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="reveal" style="text-align:center">
+      <p class="section-label">Nossa metodologia</p>
+      <h2 class="section-title" style="max-width:100%;text-align:center">Como <span class="accent">trabalhamos</span></h2>
+      <p class="section-sub" style="max-width:560px;margin:16px auto 0">Um processo transparente, colaborativo e orientado à entrega de valor real.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Entendemos seu negócio, desafios e objetivos para propor a solução ideal.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Planejamento</h4>
+        <p>Definimos arquitetura, tecnologias, prazos e critérios de sucesso.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Desenvolvimento</h4>
+        <p>Construímos com metodologias ágeis, entregas contínuas e testes rigorosos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" style="border-color:var(--orange);color:var(--orange)">04</div>
+        <h4>Entrega & Suporte</h4>
+        <p>Implantação assistida, treinamento e suporte contínuo para máxima performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai-section reveal">
+    <p class="section-label">Stack & Capacidades</p>
+    <h2 class="section-title" style="max-width:100%;text-align:center">Softwares com <span class="accent">Inteligência Artificial</span></h2>
+    <p class="section-sub" style="margin:16px auto 0;text-align:center">Incorporamos IA em cada etapa do processo para criar vantagens competitivas reais.</p>
+    <div class="ai-badges">
+      <div class="ai-badge">🤖 Chatbots Inteligentes</div>
+      <div class="ai-badge">📊 Análise Preditiva</div>
+      <div class="ai-badge">👁️ Visão Computacional</div>
+      <div class="ai-badge">📝 Processamento de Linguagem</div>
+      <div class="ai-badge">⚡ Automação com IA</div>
+      <div class="ai-badge">🔍 Machine Learning</div>
+      <div class="ai-badge">🧠 Modelos LLM</div>
+      <div class="ai-badge">📈 BI Inteligente</div>
+    </div>
+  </section>
+
+  <div class="cta-strip reveal" id="contato">
+    <h2>Pronto para <span>transformar</span> seu negócio com tecnologia?</h2>
+    <a href="https://wa.me/5500000000000" class="btn-primary" style="white-space:nowrap;flex-shrink:0">Falar com especialista →</a>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="https://i.ibb.co/wFcYLVNX/logowyarp2.png" alt="Wyarp Sistemas"/>
+        <p>Desenvolvimento de software, integrações e soluções tecnológicas para empresas que querem crescer com tecnologia.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Serviços</h5>
+        <ul>
+          <li><a href="#">Desenvolvimento de Software</a></li>
+          <li><a href="#">Integração de Sistemas</a></li>
+          <li><a href="#">Automação de Processos</a></li>
+          <li><a href="#">Softwares com IA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Cases de sucesso</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Wyarp Sistemas. Todos os direitos reservados.</p>
+      <div class="socials">
+        <a href="#" title="LinkedIn">💼</a>
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="GitHub">💻</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" rel="noopener" title="WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.5 2.03 7.82L.5 31.5l7.88-2.02A15.45 15.45 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.4a13.3 13.3 0 01-6.78-1.85l-.49-.29-4.68 1.2 1.23-4.56-.32-.52A13.32 13.32 0 0116 2.7c7.34 0 13.3 5.96 13.3 13.3S23.34 29.3 16 29.3zm7.3-9.97c-.4-.2-2.37-1.17-2.74-1.3-.37-.13-.63-.2-.9.2-.27.4-1.03 1.3-1.27 1.57-.23.27-.47.3-.87.1-.4-.2-1.7-.63-3.24-2-1.2-1.07-2-2.4-2.24-2.8-.23-.4-.02-.62.18-.82.18-.18.4-.47.6-.7.2-.23.27-.4.4-.67.13-.27.07-.5-.03-.7-.1-.2-.9-2.17-1.23-2.97-.32-.78-.65-.67-.9-.68h-.77c-.27 0-.7.1-1.07.5s-1.4 1.37-1.4 3.33c0 1.97 1.43 3.87 1.63 4.13.2.27 2.8 4.27 6.8 5.99.95.41 1.69.65 2.27.83.95.3 1.82.26 2.5.16.76-.11 2.37-.97 2.7-1.9.33-.94.33-1.74.23-1.9-.1-.17-.37-.27-.77-.47z"/>
+    </svg>
+  </a>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
